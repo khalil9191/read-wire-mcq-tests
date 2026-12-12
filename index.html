@@ -14,9 +14,9 @@ body{margin:0;background:linear-gradient(180deg,#eef1f8,#f7f8fb 300px);color:#16
 .card{background:#fff;border-radius:20px;padding:22px;margin-top:18px;box-shadow:0 6px 24px rgba(22,35,58,.08)}
 .card h2{margin:0 0 4px}.sub{color:#61738d;font-size:14px;margin:0 0 16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
-.sec{border:2px solid #e1eaf6;border-radius:16px;padding:18px 10px;text-align:center;cursor:pointer;background:linear-gradient(180deg,#fff,#f6faff);transition:.15s}
+.sec{border:2px solid #e1eaf6;border-radius:18px;padding:20px 10px;text-align:center;cursor:pointer;background:linear-gradient(180deg,#fff,#f6faff);transition:.15s}
 .sec:hover{transform:translateY(-3px);border-color:#122a5e;box-shadow:0 10px 20px rgba(11,92,173,.16)}
-.sec .ic{font-size:28px}.sec b{display:block;margin:8px 0 3px;font-size:15px}
+.sec .ic{font-size:26px;width:58px;height:58px;margin:0 auto;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#eef2fb,#fde8ec);border-radius:50%;box-shadow:inset 0 0 0 2px #fff,0 4px 10px rgba(18,42,94,.12)}.sec b{display:block;margin:8px 0 3px;font-size:15px}
 .sec span{font-size:12px;color:#61738d}
 .sec.live{border-color:#122a5e;background:linear-gradient(180deg,#eef6ff,#fff)}
 .sec .go{display:inline-block;margin-top:9px;background:#122a5e;color:#fff;font-size:12px;padding:5px 14px;border-radius:999px}
@@ -52,6 +52,10 @@ button.ghost{background:#e9eff8;color:#16233a;box-shadow:none}
 <span class="badge">THE READ WIRE</span>
 <h1>MCQ Tests</h1>
 <p>Prepare for PST, CT, SST, SS and more</p>
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px">
+<span style="background:#e11d48;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700">🟢 Pedagogy LIVE – 634 MCQs</span>
+<span style="background:rgba(255,255,255,.18);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700">⭐ General Test LIVE</span>
+</div>
 <div class="stats">
 <div><b>60</b><span>MCQs per test</span></div>
 <div><b>60 min</b><span>Time limit</span></div>
@@ -59,6 +63,13 @@ button.ghost{background:#e9eff8;color:#16233a;box-shadow:none}
 <div><b>Instant</b><span>Result card</span></div>
 </div></div>
 
+<div class="card" style="padding:16px 22px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;text-align:center">
+<div><div style="font-size:26px">1️⃣</div><b>Choose Section</b><div class="small">PST, CT, SST, SS or subject</div></div>
+<div><div style="font-size:26px">2️⃣</div><b>Attempt 60 MCQs</b><div class="small">One question at a time, 60 minutes</div></div>
+<div><div style="font-size:26px">3️⃣</div><b>Get Result Card</b><div class="small">Score, grade and answer review</div></div>
+<div><div style="font-size:26px">🔁</div><b>Practice Again</b><div class="small">Fresh questions every attempt</div></div>
+</div></div>
 <div id="home" class="card">
 <h2>Choose Your Test Section</h2>
 <p class="sub">Select a section and start your test. Every attempt brings fresh questions.</p>
