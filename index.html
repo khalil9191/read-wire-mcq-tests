@@ -1,0 +1,198 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCQ Tests – The Read Wire</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{margin:0;background:linear-gradient(180deg,#eaf2fd,#f7f9fd 300px);color:#16233a}
+.wrap{max-width:820px;margin:0 auto;padding:14px}
+.hero{background:linear-gradient(135deg,#062a63,#0b5cad 55%,#12a3c7);color:#fff;border-radius:20px;padding:34px 22px;text-align:center;box-shadow:0 12px 30px rgba(6,42,99,.28)}
+.hero .badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);padding:5px 14px;border-radius:999px;font-size:12px;letter-spacing:2px}
+.hero h1{margin:12px 0 6px;font-size:34px}
+.hero p{margin:0;opacity:.93;font-size:15px}
+.stats{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.stats div{background:rgba(255,255,255,.14);border-radius:14px;padding:10px 18px;min-width:110px}
+.stats b{display:block;font-size:20px}.stats span{font-size:12px;opacity:.9}
+.card{background:#fff;border-radius:20px;padding:22px;margin-top:18px;box-shadow:0 6px 24px rgba(22,35,58,.08)}
+.card h2{margin:0 0 4px}.sub{color:#61738d;font-size:14px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+.sec{border:2px solid #e1eaf6;border-radius:16px;padding:18px 10px;text-align:center;cursor:pointer;background:linear-gradient(180deg,#fff,#f6faff);transition:.15s}
+.sec:hover{transform:translateY(-3px);border-color:#0b5cad;box-shadow:0 10px 20px rgba(11,92,173,.16)}
+.sec .ic{font-size:28px}.sec b{display:block;margin:8px 0 3px;font-size:15px}
+.sec span{font-size:12px;color:#61738d}
+.sec.live{border-color:#0b5cad;background:linear-gradient(180deg,#eef6ff,#fff)}
+.sec .go{display:inline-block;margin-top:9px;background:#0b5cad;color:#fff;font-size:12px;padding:5px 14px;border-radius:999px}
+button{background:linear-gradient(135deg,#0b5cad,#12a3c7);color:#fff;border:0;border-radius:12px;padding:13px 26px;font-size:16px;font-weight:600;cursor:pointer;box-shadow:0 6px 16px rgba(11,92,173,.3)}
+button.ghost{background:#e9eff8;color:#16233a;box-shadow:none}
+.bar{position:sticky;top:0;z-index:50;background:#fff;border-bottom:2px solid #e1eaf6;padding:10px 2px}
+.bar .row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#timer{font-weight:800;color:#d64545;font-size:18px}
+.pill{background:#eef6ff;color:#0b5cad;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+.progress{height:9px;background:#e6edf7;border-radius:99px;margin-top:9px;overflow:hidden}
+.progress div{height:100%;width:0;background:linear-gradient(90deg,#0b5cad,#12c76a);transition:.25s}
+.q{margin:20px 0;padding:18px;border:1px solid #e6edf7;border-radius:16px;background:#fcfdff}
+.q p{font-weight:700;margin:0 0 12px;line-height:1.5}
+.tag{color:#0b5cad;font-size:11px;background:#eef6ff;padding:3px 9px;border-radius:99px;vertical-align:middle}
+.opt{display:block;width:100%;text-align:left;background:#fff;color:#16233a;border:2px solid #dbe6f4;border-radius:12px;margin:7px 0;padding:12px 15px;font-size:15px;cursor:pointer;box-shadow:none;font-weight:500}
+.opt:hover{border-color:#0b5cad}
+.opt.sel{border-color:#0b5cad;background:#e3f0fd}
+.opt.right{border-color:#1e9e57;background:#e6f7ec}
+.opt.wrong{border-color:#d64545;background:#fdecec}
+.resultcard{border:3px solid #0b5cad;border-radius:20px;padding:26px 18px;text-align:center;background:linear-gradient(180deg,#f2f8ff,#fff)}
+.resultcard .trophy{font-size:52px}
+.resultcard h2{margin:6px 0 2px}
+.circle{width:150px;height:150px;margin:16px auto;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;border:10px solid #12c76a}
+.circle b{font-size:36px}.circle span{font-size:12px;color:#61738d}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:16px 0}
+.rgrid div{border-radius:14px;padding:13px 6px}
+.rgrid b{display:block;font-size:22px}.rgrid span{font-size:12px}
+.ok{background:#e6f7ec;color:#14713e}.bad{background:#fdecec;color:#a52a2a}.skip{background:#fff4e0;color:#8a5a00}.grade{background:#eef6ff;color:#0b5cad}
+.small{font-size:13px;color:#61738d;text-align:center}
+@media(max-width:520px){.hero h1{font-size:27px}.grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}}
+</style></head><body><div class="wrap">
+<div class="hero">
+<span class="badge">THE READ WIRE</span>
+<h1>MCQ Tests</h1>
+<p>Prepare for PST, CT, SST, SS and more</p>
+<div class="stats">
+<div><b>60</b><span>MCQs per test</span></div>
+<div><b>60 min</b><span>Time limit</span></div>
+<div><b>New</b><span>Questions every test</span></div>
+<div><b>Instant</b><span>Result card</span></div>
+</div></div>
+
+<div id="home" class="card">
+<h2>Choose Your Test Section</h2>
+<p class="sub">Select a section and start your test. Every attempt brings fresh questions.</p>
+<div class="grid" id="sections"></div>
+</div>
+
+<div id="test" class="card" style="display:none">
+<div class="bar">
+<div class="row"><b id="testTitle"></b><span class="pill" id="answered">Answered 0 / 60</span><span>⏱ <span id="timer">60:00</span></span></div>
+<div class="progress"><div id="prog"></div></div>
+</div>
+<div id="questions"></div>
+<div style="text-align:center;margin-top:20px"><button onclick="submitTest()">Submit Test &amp; See Result</button></div>
+</div>
+
+<div id="result" class="card" style="display:none">
+<div class="resultcard">
+<div class="trophy" id="trophy">🏆</div>
+<h2>Test Result Card</h2>
+<p class="sub" id="resSection" style="margin:0"></p>
+<div class="circle"><b id="resPct">0%</b><span>YOUR SCORE</span></div>
+<div class="rgrid">
+<div class="ok"><b id="resCorrect">0</b><span>Correct</span></div>
+<div class="bad"><b id="resWrong">0</b><span>Wrong</span></div>
+<div class="skip"><b id="resSkip">0</b><span>Skipped</span></div>
+<div class="grade"><b id="resGrade">-</b><span>Grade</span></div>
+</div>
+<p id="resMsg" style="font-weight:700"></p>
+<p class="small" id="resDate"></p>
+</div>
+<div style="text-align:center;margin:18px 0">
+<button onclick="startTest()">Take Another Test</button>
+<button class="ghost" onclick="goHome()">All Sections</button>
+</div>
+<h3>Review Your Answers</h3>
+<p class="sub">Green = correct answer &bull; Red = your wrong answer</p>
+<div id="review"></div>
+</div>
+<p class="small">The Read Wire &bull; MCQ Tests &bull; Practice daily, succeed surely</p>
+</div>
+<script>
+const BANK=[{"q": "What is the capital of Pakistan?", "o": ["Berlin", "Tehran", "Islamabad", "Cairo"], "a": 2, "s": "General Knowledge"}, {"q": "What is the capital of India?", "o": ["New Delhi", "Beijing", "Ankara", "Jakarta"], "a": 0, "s": "General Knowledge"}, {"q": "What is the capital of China?", "o": ["Beijing", "Tokyo", "Ottawa", "Baghdad"], "a": 0, "s": "General Knowledge"}, {"q": "What is the capital of Japan?", "o": ["Tokyo", "New Delhi", "Paris", "Jakarta"], "a": 0, "s": "General Knowledge"}, {"q": "What is the capital of France?", "o": ["Paris", "New Delhi", "Jakarta", "Tehran"], "a": 0, "s": "General Knowledge"}, {"q": "What is the capital of Germany?", "o": ["Berlin", "Baghdad", "Paris", "Brasilia"], "a": 0, "s": "General Knowledge"}, {"q": "What is the capital of Italy?", "o": ["Seoul", "Rome", "Berlin", "Colombo"], "a": 1, "s": "General Knowledge"}, {"q": "What is the capital of Spain?", "o": ["Tokyo", "Madrid", "Colombo", "Ankara"], "a": 1, "s": "General Knowledge"}, {"q": "What is the capital of Canada?", "o": ["Kuala Lumpur", "Kathmandu", "Rome", "Ottawa"], "a": 3, "s": "General Knowledge"}, {"q": "What is the capital of Australia?", "o": ["Kabul", "Canberra", "Jakarta", "Ankara"], "a": 1, "s": "General Knowledge"}, {"q": "What is the capital of Brazil?", "o": ["Moscow", "Madrid", "Brasilia", "Beijing"], "a": 2, "s": "General Knowledge"}, {"q": "What is the capital of Egypt?", "o": ["London", "Brasilia", "Cairo", "Kabul"], "a": 2, "s": "General Knowledge"}, {"q": "What is the capital of Turkey?", "o": ["Baghdad", "Tokyo", "Ankara", "Dhaka"], "a": 2, "s": "General Knowledge"}, {"q": "What is the capital of Iran?", "o": ["Tehran", "Baghdad", "New Delhi", "Kathmandu"], "a": 0, "s": "General Knowledge"}, {"q": "What is the capital of Iraq?", "o": ["Brasilia", "Moscow", "Cairo", "Baghdad"], "a": 3, "s": "General Knowledge"}, {"q": "What is the capital of Afghanistan?", "o": ["Kathmandu", "Ottawa", "Kabul", "Beijing"], "a": 2, "s": "General Knowledge"}, {"q": "What is the capital of Nepal?", "o": ["Bangkok", "Seoul", "Jakarta", "Kathmandu"], "a": 3, "s": "General Knowledge"}, {"q": "What is the capital of Bangladesh?", "o": ["Islamabad", "Seoul", "Cairo", "Dhaka"], "a": 3, "s": "General Knowledge"}, {"q": "What is the capital of Sri Lanka?", "o": ["Kabul", "Tokyo", "Colombo", "Kuala Lumpur"], "a": 2, "s": "General Knowledge"}, {"q": "What is the capital of Indonesia?", "o": ["Paris", "Madrid", "London", "Jakarta"], "a": 3, "s": "General Knowledge"}, {"q": "What is the capital of Malaysia?", "o": ["Beijing", "Berlin", "Baghdad", "Kuala Lumpur"], "a": 3, "s": "General Knowledge"}, {"q": "What is the capital of Thailand?", "o": ["Paris", "Tehran", "Bangkok", "Dhaka"], "a": 2, "s": "General Knowledge"}, {"q": "What is the capital of South Korea?", "o": ["Seoul", "Ankara", "Cairo", "Bangkok"], "a": 0, "s": "General Knowledge"}, {"q": "What is the capital of Russia?", "o": ["Madrid", "Moscow", "Berlin", "Paris"], "a": 1, "s": "General Knowledge"}, {"q": "What is the capital of United Kingdom?", "o": ["Berlin", "London", "Colombo", "Ottawa"], "a": 1, "s": "General Knowledge"}, {"q": "What is the chemical symbol of Hydrogen?", "o": ["Au", "H", "Fe", "K"], "a": 1, "s": "Science"}, {"q": "What is the chemical symbol of Helium?", "o": ["Cu", "Ca", "Au", "He"], "a": 3, "s": "Science"}, {"q": "What is the chemical symbol of Carbon?", "o": ["Zn", "Ca", "C", "O"], "a": 2, "s": "Science"}, {"q": "What is the chemical symbol of Nitrogen?", "o": ["Mg", "N", "Cu", "Al"], "a": 1, "s": "Science"}, {"q": "What is the chemical symbol of Oxygen?", "o": ["Na", "O", "H", "N"], "a": 1, "s": "Science"}, {"q": "What is the chemical symbol of Sodium?", "o": ["C", "Na", "Ca", "Al"], "a": 1, "s": "Science"}, {"q": "What is the chemical symbol of Magnesium?", "o": ["Zn", "Pb", "Mg", "K"], "a": 2, "s": "Science"}, {"q": "What is the chemical symbol of Aluminium?", "o": ["Zn", "Al", "Cu", "Au"], "a": 1, "s": "Science"}, {"q": "What is the chemical symbol of Silicon?", "o": ["Cl", "N", "P", "Si"], "a": 3, "s": "Science"}, {"q": "What is the chemical symbol of Phosphorus?", "o": ["H", "P", "Ag", "Mg"], "a": 1, "s": "Science"}, {"q": "What is the chemical symbol of Sulfur?", "o": ["Ag", "P", "S", "C"], "a": 2, "s": "Science"}, {"q": "What is the chemical symbol of Chlorine?", "o": ["K", "Na", "Cl", "Al"], "a": 2, "s": "Science"}, {"q": "What is the chemical symbol of Potassium?", "o": ["Ca", "K", "Mg", "Al"], "a": 1, "s": "Science"}, {"q": "What is the chemical symbol of Calcium?", "o": ["Cl", "Ca", "H", "Au"], "a": 1, "s": "Science"}, {"q": "What is the chemical symbol of Iron?", "o": ["Fe", "Mg", "Cl", "Cu"], "a": 0, "s": "Science"}, {"q": "What is the chemical symbol of Copper?", "o": ["Pb", "N", "Al", "Cu"], "a": 3, "s": "Science"}, {"q": "What is the chemical symbol of Zinc?", "o": ["Mg", "Cu", "H", "Zn"], "a": 3, "s": "Science"}, {"q": "What is the chemical symbol of Silver?", "o": ["K", "C", "Ag", "N"], "a": 2, "s": "Science"}, {"q": "What is the chemical symbol of Gold?", "o": ["Ca", "C", "S", "Au"], "a": 3, "s": "Science"}, {"q": "What is the chemical symbol of Lead?", "o": ["Pb", "Ag", "C", "Na"], "a": 0, "s": "Science"}, {"q": "Who was the founder of Pakistan?", "o": ["Allama Iqbal", "Quaid-e-Azam Muhammad Ali Jinnah", "Liaquat Ali Khan", "Sir Syed Ahmad Khan"], "a": 1, "s": "Pakistan Studies"}, {"q": "In which year did Pakistan come into existence?", "o": ["1940", "1945", "1947", "1956"], "a": 2, "s": "Pakistan Studies"}, {"q": "What is the national language of Pakistan?", "o": ["Punjabi", "Urdu", "Sindhi", "Pashto"], "a": 1, "s": "Pakistan Studies"}, {"q": "Which is the longest river of Pakistan?", "o": ["Jhelum", "Chenab", "Ravi", "Indus"], "a": 3, "s": "Pakistan Studies"}, {"q": "What is the national flower of Pakistan?", "o": ["Rose", "Jasmine", "Sunflower", "Tulip"], "a": 1, "s": "Pakistan Studies"}, {"q": "Who wrote the national anthem of Pakistan?", "o": ["Allama Iqbal", "Hafeez Jalandhari", "Faiz Ahmad Faiz", "Ahmed Faraz"], "a": 1, "s": "Pakistan Studies"}, {"q": "Which city is called the City of Lights?", "o": ["Lahore", "Islamabad", "Karachi", "Peshawar"], "a": 2, "s": "Pakistan Studies"}, {"q": "What is the highest peak of Pakistan?", "o": ["Nanga Parbat", "K2", "Rakaposhi", "Tirich Mir"], "a": 1, "s": "Pakistan Studies"}, {"q": "How many provinces does Pakistan have?", "o": ["3", "4", "5", "6"], "a": 1, "s": "Pakistan Studies"}, {"q": "Who was the first Prime Minister of Pakistan?", "o": ["Khawaja Nazimuddin", "Liaquat Ali Khan", "Muhammad Ali Bogra", "Huseyn Shaheed Suhrawardy"], "a": 1, "s": "Pakistan Studies"}, {"q": "Pakistan Day is celebrated on:", "o": ["14 August", "23 March", "6 September", "25 December"], "a": 1, "s": "Pakistan Studies"}, {"q": "Which is the national animal of Pakistan?", "o": ["Lion", "Markhor", "Deer", "Horse"], "a": 1, "s": "Pakistan Studies"}, {"q": "The Lahore Resolution was passed in:", "o": ["1930", "1940", "1946", "1947"], "a": 1, "s": "Pakistan Studies"}, {"q": "Which province is the largest by area?", "o": ["Punjab", "Sindh", "Khyber Pakhtunkhwa", "Balochistan"], "a": 3, "s": "Pakistan Studies"}, {"q": "Who is the national poet of Pakistan?", "o": ["Mirza Ghalib", "Allama Iqbal", "Hafeez Jalandhari", "Josh Malihabadi"], "a": 1, "s": "Pakistan Studies"}, {"q": "How many Surahs are there in the Holy Quran?", "o": ["110", "114", "116", "120"], "a": 1, "s": "Islamiat"}, {"q": "Which is the longest Surah of the Quran?", "o": ["Surah Al-Baqarah", "Surah Aal-e-Imran", "Surah An-Nisa", "Surah Al-Ma'idah"], "a": 0, "s": "Islamiat"}, {"q": "In which month was the Holy Quran first revealed?", "o": ["Muharram", "Rajab", "Ramadan", "Shawwal"], "a": 2, "s": "Islamiat"}, {"q": "How many pillars of Islam are there?", "o": ["4", "5", "6", "7"], "a": 1, "s": "Islamiat"}, {"q": "Which Prophet built the Kaaba with his son?", "o": ["Prophet Musa (AS)", "Prophet Ibrahim (AS)", "Prophet Isa (AS)", "Prophet Nuh (AS)"], "a": 1, "s": "Islamiat"}, {"q": "What is the first month of the Islamic calendar?", "o": ["Safar", "Ramadan", "Muharram", "Zil Hajj"], "a": 2, "s": "Islamiat"}, {"q": "How many Rakats are in Fajr Fard prayer?", "o": ["2", "3", "4", "5"], "a": 0, "s": "Islamiat"}, {"q": "Which angel brought revelation to Prophet Muhammad (PBUH)?", "o": ["Angel Mika'il", "Angel Jibreel", "Angel Israfeel", "Angel Izraeel"], "a": 1, "s": "Islamiat"}, {"q": "The Battle of Badr was fought in which Hijri year?", "o": ["1 AH", "2 AH", "3 AH", "5 AH"], "a": 1, "s": "Islamiat"}, {"q": "Which Surah is called the heart of the Quran?", "o": ["Surah Al-Fatiha", "Surah Yaseen", "Surah Al-Kahf", "Surah Ar-Rahman"], "a": 1, "s": "Islamiat"}, {"q": "Choose the correct synonym of 'Happy':", "o": ["Sad", "Joyful", "Angry", "Tired"], "a": 1, "s": "English"}, {"q": "Choose the correct antonym of 'Ancient':", "o": ["Old", "Modern", "Antique", "Past"], "a": 1, "s": "English"}, {"q": "He ___ to school every day.", "o": ["go", "goes", "going", "gone"], "a": 1, "s": "English"}, {"q": "Which word is a noun?", "o": ["Quickly", "Beauty", "Run", "Happy"], "a": 1, "s": "English"}, {"q": "Plural of 'Child' is:", "o": ["Childs", "Childes", "Children", "Childrens"], "a": 2, "s": "English"}, {"q": "Choose the correct spelling:", "o": ["Recieve", "Receive", "Receve", "Recive"], "a": 1, "s": "English"}, {"q": "She is good ___ English.", "o": ["in", "at", "on", "for"], "a": 1, "s": "English"}, {"q": "Which is the correct sentence?", "o": ["I has a pen", "I have a pen", "I having a pen", "I haves a pen"], "a": 1, "s": "English"}, {"q": "Synonym of 'Brave' is:", "o": ["Coward", "Fearful", "Courageous", "Weak"], "a": 2, "s": "English"}, {"q": "Antonym of 'Expand' is:", "o": ["Enlarge", "Contract", "Extend", "Increase"], "a": 1, "s": "English"}, {"q": "What is 87 + 70?", "o": ["152", "177", "167", "157"], "a": 3, "s": "Maths"}, {"q": "What is 81 - 31?", "o": ["45", "50", "55", "40"], "a": 1, "s": "Maths"}, {"q": "What is 79 + 28?", "o": ["127", "107", "109", "102"], "a": 1, "s": "Maths"}, {"q": "What is 48 - 39?", "o": ["4", "9", "29", "14"], "a": 1, "s": "Maths"}, {"q": "What is 28 + 18?", "o": ["48", "56", "44", "46"], "a": 3, "s": "Maths"}, {"q": "What is 80 - 30?", "o": ["70", "55", "40", "50"], "a": 3, "s": "Maths"}, {"q": "What is 31 + 33?", "o": ["59", "64", "69", "66"], "a": 1, "s": "Maths"}, {"q": "What is 77 - 53?", "o": ["44", "24", "29", "26"], "a": 1, "s": "Maths"}, {"q": "What is 43 + 35?", "o": ["78", "76", "68", "98"], "a": 0, "s": "Maths"}, {"q": "What is 83 - 14?", "o": ["59", "89", "69", "71"], "a": 2, "s": "Maths"}, {"q": "What is 47 + 68?", "o": ["120", "115", "135", "117"], "a": 1, "s": "Maths"}, {"q": "What is 83 - 36?", "o": ["67", "42", "49", "47"], "a": 3, "s": "Maths"}, {"q": "What is 68 + 51?", "o": ["114", "109", "129", "119"], "a": 3, "s": "Maths"}, {"q": "What is 50 - 26?", "o": ["24", "19", "34", "44"], "a": 0, "s": "Maths"}, {"q": "What is 29 + 70?", "o": ["94", "89", "109", "99"], "a": 3, "s": "Maths"}, {"q": "What is 40 - 31?", "o": ["11", "14", "19", "9"], "a": 3, "s": "Maths"}, {"q": "What is 37 + 56?", "o": ["93", "91", "83", "103"], "a": 0, "s": "Maths"}, {"q": "What is 82 - 69?", "o": ["3", "15", "23", "13"], "a": 3, "s": "Maths"}, {"q": "What is 77 + 19?", "o": ["86", "116", "96", "91"], "a": 2, "s": "Maths"}, {"q": "What is 46 - 16?", "o": ["25", "28", "30", "50"], "a": 2, "s": "Maths"}, {"q": "Which planet is known as the Red Planet?", "o": ["Venus", "Mars", "Jupiter", "Saturn"], "a": 1, "s": "Science"}, {"q": "What is the chemical formula of water?", "o": ["CO2", "H2O", "O2", "NaCl"], "a": 1, "s": "Science"}, {"q": "Which gas do plants absorb from the air?", "o": ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"], "a": 2, "s": "Science"}, {"q": "At what temperature does water boil at sea level?", "o": ["90\u00b0C", "100\u00b0C", "110\u00b0C", "120\u00b0C"], "a": 1, "s": "Science"}, {"q": "Which organ pumps blood in the human body?", "o": ["Liver", "Brain", "Heart", "Lung"], "a": 2, "s": "Science"}, {"q": "What is the main source of energy for Earth?", "o": ["Moon", "Sun", "Wind", "Ocean"], "a": 1, "s": "Science"}, {"q": "Which is the largest planet in our solar system?", "o": ["Earth", "Mars", "Jupiter", "Neptune"], "a": 2, "s": "Science"}, {"q": "How many bones are there in an adult human body?", "o": ["196", "206", "216", "226"], "a": 1, "s": "Science"}, {"q": "Which vitamin is produced in skin by sunlight?", "o": ["Vitamin A", "Vitamin B", "Vitamin C", "Vitamin D"], "a": 3, "s": "Science"}, {"q": "What force keeps us on the ground?", "o": ["Magnetism", "Friction", "Gravity", "Electricity"], "a": 2, "s": "Science"}, {"q": "Which is the largest ocean in the world?", "o": ["Atlantic", "Indian", "Pacific", "Arctic"], "a": 2, "s": "General Knowledge"}, {"q": "How many days are there in a leap year?", "o": ["364", "365", "366", "367"], "a": 2, "s": "General Knowledge"}, {"q": "Which country is known as the Land of the Rising Sun?", "o": ["China", "Japan", "Korea", "Thailand"], "a": 1, "s": "General Knowledge"}, {"q": "What is the currency of Japan?", "o": ["Won", "Yuan", "Yen", "Ringgit"], "a": 2, "s": "General Knowledge"}, {"q": "Which is the smallest continent?", "o": ["Europe", "Australia", "Africa", "Antarctica"], "a": 1, "s": "General Knowledge"}, {"q": "Who painted the Mona Lisa?", "o": ["Van Gogh", "Picasso", "Leonardo da Vinci", "Rembrandt"], "a": 2, "s": "General Knowledge"}, {"q": "How many continents are there in the world?", "o": ["5", "6", "7", "8"], "a": 2, "s": "General Knowledge"}, {"q": "Which metal is liquid at room temperature?", "o": ["Iron", "Mercury", "Copper", "Aluminium"], "a": 1, "s": "Science"}, {"q": "What is H2SO4 commonly known as?", "o": ["Hydrochloric acid", "Sulfuric acid", "Nitric acid", "Acetic acid"], "a": 1, "s": "Science"}, {"q": "Which blood cells carry oxygen?", "o": ["White blood cells", "Platelets", "Red blood cells", "Plasma cells"], "a": 2, "s": "Science"}, {"q": "What is the square root of 144?", "o": ["11", "12", "13", "14"], "a": 1, "s": "Maths"}, {"q": "If a train travels 60 km in 1 hour, how far in 3 hours?", "o": ["120 km", "150 km", "180 km", "200 km"], "a": 2, "s": "Maths"}];
+const SECTIONS=[["General Test","All Subjects Mix","🌐"],["PST","Primary School Teacher","✏️"],["CT","Certified Teacher","📚"],["CT IT","CT Information Technology","💻"],["Qari","Quran Teacher","🕌"],["AT","Arabic Teacher","📖"],["TT","Theology Teacher","🕋"],["SST General","Secondary School Teacher","🎓"],["SST Bio/Chem","Biology / Chemistry","🧪"],["SST Maths/Physics","Maths / Physics","📐"],["SS English","Subject Specialist","🔤"],["SS Maths","Subject Specialist","➗"],["SS Islamiat","Subject Specialist","☪️"],["SS Physics","Subject Specialist","⚛️"],["SS Biology","Subject Specialist","🧬"],["SS Urdu","Subject Specialist","📜"],["SS Chemistry","Subject Specialist","⚗️"]];
+let current=[],answers={},timerInt=null,secondsLeft=3600;
+const secBox=document.getElementById('sections');
+SECTIONS.forEach((s,i)=>{
+  const d=document.createElement('div');d.className='sec'+(i==0?' live':'');
+  d.innerHTML='<div class="ic">'+s[2]+'</div><b>'+s[0]+'</b><span>'+s[1]+'</span><br>'+(i==0?'<span class="go">Start Test →</span>':'<span>Coming soon</span>');
+  if(i==0)d.onclick=startTest;
+  secBox.appendChild(d);
+});
+function seenSet(){try{return new Set(JSON.parse(localStorage.getItem('rw_seen')||'[]'))}catch(e){return new Set()}}
+function saveSeen(s){try{localStorage.setItem('rw_seen',JSON.stringify([...s]))}catch(e){}}
+function pickQuestions(){
+  let seen=seenSet();
+  let fresh=BANK.map((q,i)=>i).filter(i=>!seen.has(i));
+  if(fresh.length<60){seen=new Set();fresh=BANK.map((q,i)=>i);}
+  fresh.sort(()=>Math.random()-0.5);
+  const picked=fresh.slice(0,60);
+  picked.forEach(i=>seen.add(i));saveSeen(seen);
+  return picked.map(i=>BANK[i]);
+}
+function updateProgress(){
+  const n=Object.keys(answers).length;
+  document.getElementById('answered').textContent='Answered '+n+' / 60';
+  document.getElementById('prog').style.width=(n/60*100)+'%';
+}
+function startTest(){
+  current=pickQuestions();answers={};secondsLeft=3600;
+  document.getElementById('home').style.display='none';
+  document.getElementById('result').style.display='none';
+  document.getElementById('test').style.display='block';
+  document.getElementById('testTitle').textContent='General Test – 60 MCQs';
+  document.getElementById('timer').textContent='60:00';
+  const box=document.getElementById('questions');box.innerHTML='';
+  current.forEach((q,qi)=>{
+    const d=document.createElement('div');d.className='q';
+    d.innerHTML='<p>'+(qi+1)+'. '+q.q+' <span class="tag">'+q.s+'</span></p>';
+    q.o.forEach((o,oi)=>{
+      const b=document.createElement('button');b.className='opt';b.textContent=String.fromCharCode(65+oi)+'. '+o;
+      b.onclick=()=>{answers[qi]=oi;[...d.querySelectorAll('.opt')].forEach(x=>x.classList.remove('sel'));b.classList.add('sel');updateProgress();};
+      d.appendChild(b);
+    });
+    box.appendChild(d);
+  });
+  updateProgress();window.scrollTo(0,0);
+  clearInterval(timerInt);
+  timerInt=setInterval(()=>{
+    secondsLeft--;
+    const m=String(Math.floor(secondsLeft/60)).padStart(2,'0'),s=String(secondsLeft%60).padStart(2,'0');
+    document.getElementById('timer').textContent=m+':'+s;
+    if(secondsLeft<=0){clearInterval(timerInt);submitTest();}
+  },1000);
+}
+function submitTest(){
+  clearInterval(timerInt);
+  let correct=0,wrong=0,skip=0;
+  current.forEach((q,qi)=>{
+    if(answers[qi]===undefined)skip++;
+    else if(answers[qi]===q.a)correct++;
+    else wrong++;
+  });
+  const pct=Math.round(correct/60*100);
+  const grade=pct>=80?'A+':pct>=70?'A':pct>=60?'B':pct>=50?'C':pct>=40?'D':'F';
+  const msg=pct>=80?'Excellent! Outstanding performance.':pct>=60?'Very good! Keep it up.':pct>=50?'Good effort. A little more practice will make you perfect.':'Do not give up. Practice daily and try again.';
+  document.getElementById('test').style.display='none';
+  document.getElementById('result').style.display='block';
+  document.getElementById('trophy').textContent=pct>=50?'🏆':'📚';
+  document.getElementById('resSection').textContent='General Test (All Subjects Mix) • 60 MCQs';
+  document.getElementById('resPct').textContent=pct+'%';
+  document.getElementById('resCorrect').textContent=correct+' / 60';
+  document.getElementById('resWrong').textContent=wrong;
+  document.getElementById('resSkip').textContent=skip;
+  document.getElementById('resGrade').textContent=grade;
+  document.getElementById('resMsg').textContent=msg;
+  document.getElementById('resDate').textContent='The Read Wire • '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  const rev=document.getElementById('review');rev.innerHTML='';
+  current.forEach((q,qi)=>{
+    const d=document.createElement('div');d.className='q';
+    d.innerHTML='<p>'+(qi+1)+'. '+q.q+' <span class="tag">'+q.s+'</span></p>';
+    q.o.forEach((o,oi)=>{
+      const b=document.createElement('button');b.className='opt';b.disabled=true;
+      b.textContent=String.fromCharCode(65+oi)+'. '+o;
+      if(oi===q.a)b.classList.add('right');
+      else if(answers[qi]===oi)b.classList.add('wrong');
+      d.appendChild(b);
+    });
+    rev.appendChild(d);
+  });
+  window.scrollTo(0,0);
+}
+function goHome(){
+  document.getElementById('result').style.display='none';
+  document.getElementById('home').style.display='block';
+  window.scrollTo(0,0);
+}
+</script></body></html>
