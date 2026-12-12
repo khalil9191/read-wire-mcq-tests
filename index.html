@@ -124,7 +124,8 @@ const GROUPS=[
 ["🏅 Subject Specialist (SS)",[["SS English","Subject Specialist","🔤"],["SS Maths","Subject Specialist","➗"],["SS Islamiat","Subject Specialist","☪️"],["SS Physics","Subject Specialist","⚛️"],["SS Biology","Subject Specialist","🧬"],["SS Urdu","Subject Specialist","📜"],["SS Chemistry","Subject Specialist","⚗️"]]],
 ["📖 Subject Tests",[["Pedagogy","Teaching Methods & Psychology","🧑‍🏫","pedagogy"],["General Science","Subject Test","🔬"],["Social Studies","Subject Test","🌍"],["Geography","Subject Test","🗺️"],["History","Subject Test","🏛️"],["Pakistan Studies","Subject Test","🇵🇰"],["English","Subject Test","🔤"],["Mathematics","Subject Test","➗"],["Islamiat","Subject Test","☪️"],["Urdu","Subject Test","📜"],["Physics","Subject Test","⚛️"],["Chemistry","Subject Test","⚗️"],["Biology","Subject Test","🧬"]]]
 ];
-const BANKS={general:BANK.concat(PEDAGOGY),pedagogy:PEDAGOGY};
+const SUBJECT_BANKS={pedagogy:PEDAGOGY};
+const BANKS={pedagogy:PEDAGOGY};
 let activeBank=BANK,activeName="General Test";
 let current=[],answers={},timerInt=null,secondsLeft=3600,currentQ=0;
 const secBox=document.getElementById('sections');
@@ -141,7 +142,7 @@ function renderSections(filter){
       const live=!!s[3];
       const d=document.createElement('div');d.className='sec'+(live?' live':'');
       d.innerHTML='<div class="ic">'+s[2]+'</div><b>'+s[0]+'</b><span>'+s[1]+'</span><br>'+(live?'<span class="go">Start Test →</span>':'<span>Coming soon</span>');
-      if(live)d.onclick=()=>{activeBank=BANKS[s[3]];activeName=s[0];startTest();};
+      if(live)d.onclick=()=>{activeName=s[0];activeBank=s[3]==='general'?null:BANKS[s[3]];startTest();};
       grid.appendChild(d);
     });
     secBox.appendChild(grid);
@@ -153,6 +154,12 @@ function seenKey(){return 'rw_seen_'+activeName.replace(/\W+/g,'_')}
 function seenSet(){try{return new Set(JSON.parse(localStorage.getItem(seenKey())||'[]'))}catch(e){return new Set()}}
 function saveSeen(s){try{localStorage.setItem(seenKey(),JSON.stringify([...s]))}catch(e){}}
 function pickQuestions(){
+  if(!activeBank){ // General: equal questions from every live subject
+    const banks=Object.values(SUBJECT_BANKS).filter(b=>b.length);
+    const per=Math.floor(60/banks.length);let rem=60-per*banks.length;let out=[];
+    banks.forEach(b=>{const n=per+(rem-->0?1:0);out=out.concat(shuffle(b.slice()).slice(0,n));});
+    return shuffle(out);
+  }
   let seen=seenSet();
   let fresh=activeBank.map((q,i)=>i).filter(i=>!seen.has(i));
   if(fresh.length<60){seen=new Set();fresh=activeBank.map((q,i)=>i);}
