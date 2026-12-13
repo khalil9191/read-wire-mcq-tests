@@ -80,7 +80,7 @@ button.ghost{background:#e9eff8;color:#16233a;box-shadow:none}
 <div id="test" class="card" style="display:none">
 <div class="bar">
 <div class="row"><b id="testTitle"></b><span class="pill" id="answered">Answered 0 / 60</span><span>⏱ <span id="timer">60:00</span></span></div>
-<div class="progress"><div id="prog"></div></div>
+<div class="progress"><div id="prog"></div></div><div id="skipBar" style="display:none;margin-top:10px;font-size:14px;color:#5b6b8c">⏭ Skipped: <span id="skipNums"></span></div>
 </div>
 <div id="questions"></div>
 <div style="display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap">
@@ -160,7 +160,7 @@ sschemistry:[["chemistry",36],["pedagogy",9],["english",9],["pakstudies",6]]
 let activeMix=null;
 
 let activeBank=null,activeKey=null,activeName="General Test",activeLevel="all";
-let current=[],answers={},timerInt=null,secondsLeft=3600,currentQ=0;
+let current=[],answers={},visited=new Set(),timerInt=null,secondsLeft=3600,currentQ=0;
 const secBox=document.getElementById('sections');
 function renderSections(filter){
   secBox.innerHTML='';
@@ -234,10 +234,21 @@ function pickQuestions(){
 function updateProgress(){
   const n=Object.keys(answers).length;
   document.getElementById('answered').textContent='Answered '+n+' / 60';
-  document.getElementById('prog').style.width=(n/60*100)+'%';
+  const prog=document.getElementById('prog');
+  prog.style.width=(n/60*100)+'%';
+  let correct=0;Object.keys(answers).forEach(i=>{if(current[i]&&answers[i]===current[i].a)correct++;});
+  if(n>0&&correct/n>0.5)prog.style.background='#12c76a';
+  else if(n>0&&correct/n<0.5)prog.style.background='#e11d48';
+  else prog.style.background='#f59e0b';
+  const skipped=[...visited].filter(i=>answers[i]===undefined&&i!==currentQ).sort((a,b)=>a-b);
+  const bar=document.getElementById('skipBar');
+  if(skipped.length){bar.style.display='block';
+    document.getElementById('skipNums').innerHTML=skipped.map(i=>'<button onclick="goQ('+i+')" style="margin:2px;padding:5px 11px;border:1px solid #e11d48;background:#fff1f2;color:#e11d48;border-radius:99px;font-weight:700;cursor:pointer">'+(i+1)+'</button>').join('');
+  }else bar.style.display='none';
 }
+function goQ(i){currentQ=i;renderQuestion();window.scrollTo(0,0);}
 function startTest(){
-  current=pickQuestions();answers={};secondsLeft=3600;
+  current=pickQuestions();answers={};visited=new Set();secondsLeft=3600;
   document.getElementById('home').style.display='none';
   document.getElementById('result').style.display='none';
   document.getElementById('test').style.display='block';
@@ -255,6 +266,7 @@ function startTest(){
 }
 
 function renderQuestion(){
+  visited.add(currentQ);
   const box=document.getElementById('questions');box.innerHTML='';
   const q=current[currentQ],qi=currentQ;
   const d=document.createElement('div');d.className='q';
