@@ -169,7 +169,7 @@ sschemistry:[["chemistry",36],["pedagogy",9],["english",9],["pakstudies",6]]
 let activeMix=null;
 
 let activeBank=null,activeKey=null,activeName="General Test",activeLevel="all";
-let current=[],answers={},visited=new Set(),timerInt=null,secondsLeft=3600,currentQ=0;
+let current=[],answers={},visited=new Set(),locked=new Set(),timerInt=null,secondsLeft=3600,currentQ=0;
 const secBox=document.getElementById('sections');
 function renderSections(filter){
   secBox.innerHTML='';
@@ -245,9 +245,9 @@ function updateProgress(){
   document.getElementById('answered').textContent='Answered '+n+' / 60';
   const prog=document.getElementById('prog');
   prog.style.width=(n/60*100)+'%';
-  let correct=0;Object.keys(answers).forEach(i=>{if(current[i]&&answers[i]===current[i].a)correct++;});
-  if(n>0&&correct/n>0.5)prog.style.background='#12c76a';
-  else if(n>0&&correct/n<0.5)prog.style.background='#e11d48';
+  let correct=0,ln=0;locked.forEach(i=>{if(answers[i]!==undefined){ln++;if(current[i]&&answers[i]===current[i].a)correct++;}});
+  if(ln>0&&correct/ln>0.5)prog.style.background='#12c76a';
+  else if(ln>0&&correct/ln<0.5)prog.style.background='#e11d48';
   else prog.style.background='#f59e0b';
   const skipped=[...visited].filter(i=>answers[i]===undefined&&i!==currentQ).sort((a,b)=>a-b);
   const bar=document.getElementById('skipBar');
@@ -257,7 +257,7 @@ function updateProgress(){
 }
 function goQ(i){currentQ=i;renderQuestion();window.scrollTo(0,0);}
 function startTest(){
-  current=pickQuestions();answers={};visited=new Set();secondsLeft=3600;
+  current=pickQuestions();answers={};visited=new Set();locked=new Set();secondsLeft=3600;
   document.getElementById('home').style.display='none';
   document.getElementById('result').style.display='none';
   document.getElementById('test').style.display='block';
@@ -293,6 +293,7 @@ function renderQuestion(){
   updateProgress();
 }
 function moveQ(dir){
+  if(dir>0)locked.add(currentQ);
   currentQ=Math.min(59,Math.max(0,currentQ+dir));
   renderQuestion();
   window.scrollTo(0,0);
