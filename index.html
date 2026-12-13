@@ -182,6 +182,9 @@ function renderSections(filter){
   });
 }
 renderSections('');
+function sendHeight(){try{parent.postMessage({rwHeight:document.documentElement.scrollHeight},'*');}catch(e){}}
+window.addEventListener('load',sendHeight);window.addEventListener('resize',sendHeight);
+setInterval(sendHeight,600);
 document.getElementById('search').addEventListener('input',e=>renderSections(e.target.value.trim().toLowerCase()));
 function seenKey(){return 'rw_seen_'+activeName.replace(/\W+/g,'_')}
 function seenSet(){try{return new Set(JSON.parse(localStorage.getItem(seenKey())||'[]'))}catch(e){return new Set()}}
