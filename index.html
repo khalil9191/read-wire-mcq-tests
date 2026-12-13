@@ -126,6 +126,8 @@ button.ghost{background:#e9eff8;color:#16233a;box-shadow:none}
 </div>
 <div style="text-align:center;margin:18px 0">
 <button onclick="startTest()">Take Another Test</button>
+<button id="retryWrong" onclick="retryWrong()" style="background:#e11d48">Retry Wrong Questions</button>
+<button onclick="shareResult()" style="background:#16a34a">Share on WhatsApp</button>
 <button class="ghost" onclick="goHome()">All Sections</button>
 </div>
 <h3>Review Your Answers</h3>
@@ -182,7 +184,7 @@ function renderSections(filter){
     const grid=document.createElement('div');grid.className='grid';
     items.forEach(s=>{
       const live=!!s[3];
-      const d=document.createElement('div');d.className='sec'+(live?' live':'');
+      const d=document.createElement('div');d.className='sec'+(live?' live':'');d.dataset.key=s[3]||'';
       d.innerHTML='<div class="ic">'+s[2]+'</div><b>'+s[0]+'</b><span>'+s[1]+'</span><br>'+(live?'<span class="go">Start Test →</span>':'<span>Coming soon</span>');
       if(live)d.onclick=()=>{activeName=s[0];activeMix=POST_MIXES[s[3]]||null;activeKey=s[3];activeBank=null;showLevels(d);};
       grid.appendChild(d);
@@ -191,6 +193,7 @@ function renderSections(filter){
   });
 }
 renderSections('');
+(function(){const k=new URLSearchParams(location.search).get('s');if(k){const el=document.querySelector('[data-key="'+k+'"]');if(el)setTimeout(()=>el.click(),400);}})();
 let lastH=0;
 function sendHeight(){const w=document.querySelector('.wrap');if(!w)return;const h=Math.ceil(w.getBoundingClientRect().height)+30;if(Math.abs(h-lastH)>4){lastH=h;try{parent.postMessage({rwHeight:h},'*');}catch(e){}}}
 window.addEventListener('load',sendHeight);
@@ -242,9 +245,9 @@ function pickQuestions(){
 }
 function updateProgress(){
   const n=Object.keys(answers).length;
-  document.getElementById('answered').textContent='Answered '+n+' / 60';
+  document.getElementById('answered').textContent='Answered '+n+' / '+current.length;
   const prog=document.getElementById('prog');
-  prog.style.width=(n/60*100)+'%';
+  prog.style.width=(n/current.length*100)+'%';
   let correct=0,ln=0;locked.forEach(i=>{if(answers[i]!==undefined){ln++;if(current[i]&&answers[i]===current[i].a)correct++;}});
   if(ln>0&&correct/ln>0.5)prog.style.background='#12c76a';
   else if(ln>0&&correct/ln<0.5)prog.style.background='#e11d48';
@@ -280,7 +283,7 @@ function renderQuestion(){
   const q=current[currentQ],qi=currentQ;
   const d=document.createElement('div');d.className='q';
   const rtl=/[\u0600-\u06FF]/.test(q.q);
-  d.innerHTML='<p dir="auto" style="'+(rtl?'text-align:right;font-size:19px;line-height:2':'')+'">'+(qi+1)+' / 60. '+q.q+' <span class="tag">'+q.s+'</span></p>';
+  d.innerHTML='<p dir="auto" style="'+(rtl?'text-align:right;font-size:19px;line-height:2':'')+'">'+(qi+1)+' / '+current.length+'. '+q.q+' <span class="tag">'+q.s+'</span></p>';
   q.o.forEach((o,oi)=>{
     const b=document.createElement('button');b.className='opt'+(answers[qi]===oi?' sel':'');
     b.setAttribute('dir','auto');if(rtl)b.style.textAlign='right';b.textContent=String.fromCharCode(65+oi)+'. '+o;
@@ -288,13 +291,13 @@ function renderQuestion(){
     d.appendChild(b);
   });
   box.appendChild(d);
-  document.getElementById('nextBtn').style.display=currentQ==59?'none':'inline-block';
-  document.getElementById('submitBtn').style.display=currentQ==59?'inline-block':'none';
+  document.getElementById('nextBtn').style.display=currentQ==current.length-1?'none':'inline-block';
+  document.getElementById('submitBtn').style.display=currentQ==current.length-1?'inline-block':'none';
   updateProgress();
 }
 function moveQ(dir){
   if(dir>0)locked.add(currentQ);
-  currentQ=Math.min(59,Math.max(0,currentQ+dir));
+  currentQ=Math.min(current.length-1,Math.max(0,currentQ+dir));
   renderQuestion();
   window.scrollTo(0,0);
 }
@@ -306,15 +309,15 @@ function submitTest(){
     else if(answers[qi]===q.a)correct++;
     else wrong++;
   });
-  const pct=Math.round(correct/60*100);
+  const pct=Math.round(correct/current.length*100);
   const grade=pct>=80?'A+':pct>=70?'A':pct>=60?'B':pct>=50?'C':pct>=40?'D':'F';
   const msg=pct>=80?'Excellent! Outstanding performance.':pct>=60?'Very good! Keep it up.':pct>=50?'Good effort. A little more practice will make you perfect.':'Do not give up. Practice daily and try again.';
   document.getElementById('test').style.display='none';
   document.getElementById('result').style.display='block';
   document.getElementById('trophy').textContent=pct>=50?'🏆':'📚';
-  document.getElementById('resSection').textContent=activeName+' • 60 MCQs';
+  document.getElementById('resSection').textContent=activeName+' • '+current.length+' MCQs';window._resText='I scored '+pct+'% ('+correct+'/'+current.length+') in the '+activeName+' MCQ Test on The Read Wire! Try it here: https://www.thereadwire.com/p/mcq-tests.html';document.getElementById('retryWrong').style.display=(wrong+skip)>0?'':'none';
   document.getElementById('resPct').textContent=pct+'%';
-  document.getElementById('resCorrect').textContent=correct+' / 60';
+  document.getElementById('resCorrect').textContent=correct+' / '+current.length;
   document.getElementById('resWrong').textContent=wrong;
   document.getElementById('resSkip').textContent=skip;
   document.getElementById('resGrade').textContent=grade;
@@ -331,9 +334,23 @@ function submitTest(){
       else if(answers[qi]===oi)b.classList.add('wrong');
       d.appendChild(b);
     });
+    const ex=document.createElement('p');ex.className='small';ex.style.cssText='background:#eef6ff;border-radius:10px;padding:9px 12px;margin:8px 0 0';ex.textContent='💡 '+(q.e||('Correct answer: '+q.o[q.a]+'.'));d.appendChild(ex);
     rev.appendChild(d);
   });
   window.scrollTo(0,0);
+}
+function shareResult(){window.open('https://wa.me/?text='+encodeURIComponent(window._resText||''),'_blank');}
+function retryWrong(){
+  const wrongQs=current.filter((q,qi)=>answers[qi]!==q.a);
+  if(!wrongQs.length)return;
+  current=shuffle(wrongQs);answers={};visited=new Set();locked=new Set();secondsLeft=3600;currentQ=0;
+  document.getElementById('result').style.display='none';
+  document.getElementById('home').style.display='none';
+  document.getElementById('test').style.display='block';
+  document.getElementById('testTitle').textContent=activeName+' – Retry Wrong ('+current.length+')';
+  visited.add(0);renderQuestion();updateProgress();
+  clearInterval(timerInt);document.getElementById('timer').textContent='60:00';
+  timerInt=setInterval(()=>{secondsLeft--;const m=String(Math.floor(secondsLeft/60)).padStart(2,'0'),ss=String(secondsLeft%60).padStart(2,'0');document.getElementById('timer').textContent=m+':'+ss;if(secondsLeft<=0){clearInterval(timerInt);submitTest();}},1000);
 }
 function goHome(){
   document.getElementById('result').style.display='none';
