@@ -185,7 +185,7 @@ function renderSections(filter){
       const live=!!s[3];
       const d=document.createElement('div');d.className='sec'+(live?' live':'');
       d.innerHTML='<div class="ic">'+s[2]+'</div><b>'+s[0]+'</b><span>'+s[1]+'</span><br>'+(live?'<span class="go">Start Test →</span>':'<span>Coming soon</span>');
-      if(live)d.onclick=()=>{activeName=s[0];activeMix=POST_MIXES[s[3]]||null;activeKey=s[3];activeBank=null;showLevels();};
+      if(live)d.onclick=()=>{activeName=s[0];activeMix=POST_MIXES[s[3]]||null;activeKey=s[3];activeBank=null;showLevels(d);};
       grid.appendChild(d);
     });
     secBox.appendChild(grid);
@@ -201,7 +201,7 @@ function seenKey(){return 'rw_seen_'+activeName.replace(/\W+/g,'_')}
 function seenSet(){try{return new Set(JSON.parse(localStorage.getItem(seenKey())||'[]'))}catch(e){return new Set()}}
 function saveSeen(s){try{localStorage.setItem(seenKey(),JSON.stringify([...s]))}catch(e){}}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function showLevels(){document.getElementById('levelTitle').textContent=activeName+' Test';const m=document.getElementById('levelModal');m.style.display='block';try{parent.postMessage({rwScrollTo:m.offsetTop},'*');}catch(e){}}
+function showLevels(card){document.getElementById('levelTitle').textContent=activeName+' Test';const m=document.getElementById('levelModal');if(card&&card.parentNode)card.parentNode.after(m);m.style.display='block';}
 function hideLevels(){document.getElementById('levelModal').style.display='none';}
 async function chooseLevel(l){activeLevel=l;hideLevels();
   document.getElementById('home').style.display='none';
