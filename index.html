@@ -265,7 +265,7 @@ function startTest(){
   document.getElementById('testTitle').textContent=activeName+' – 60 MCQs'+(activeLevel!=='all'?' ('+activeLevel[0].toUpperCase()+activeLevel.slice(1)+')':'');
   document.getElementById('timer').textContent='60:00';
   currentQ=0;renderQuestion();
-  updateProgress();window.scrollTo(0,0);
+  updateProgress();try{parent.postMessage({rwScrollTo:document.getElementById('test').offsetTop},'*');}catch(e){}
   clearInterval(timerInt);
   timerInt=setInterval(()=>{
     secondsLeft--;
