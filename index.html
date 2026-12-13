@@ -83,7 +83,7 @@ button.ghost{background:#e9eff8;color:#16233a;box-shadow:none}
 <h2>Choose Your Test Section</h2>
 <p class="sub">Select a section and start your test. Every attempt brings fresh questions.</p>
 <input id="search" placeholder="🔍 Search section… e.g. PST, Chemistry, Pedagogy" style="width:100%;padding:13px 16px;border:2px solid #dbe2f0;border-radius:12px;font-size:15px;margin-bottom:16px">
-<div id="levelModal" style="display:none;background:#fff;border:2px solid #122a5e;border-radius:18px;padding:18px;margin:16px 0;text-align:center;box-shadow:0 10px 30px rgba(18,42,94,.15)">
+<div id="levelModal" style="display:none;grid-column:1/-1;background:#fff;border:2px solid #122a5e;border-radius:18px;padding:18px;margin:16px 0;text-align:center;box-shadow:0 10px 30px rgba(18,42,94,.15)">
 <h3 id="levelTitle" style="margin:0 0 4px;color:#122a5e"></h3>
 <p style="color:#5b6b8c;margin:0 0 12px">Choose your difficulty level</p>
 <div style="display:grid;grid-template-columns:1fr;gap:10px">
@@ -200,7 +200,7 @@ function seenKey(){return 'rw_seen_'+activeName.replace(/\W+/g,'_')}
 function seenSet(){try{return new Set(JSON.parse(localStorage.getItem(seenKey())||'[]'))}catch(e){return new Set()}}
 function saveSeen(s){try{localStorage.setItem(seenKey(),JSON.stringify([...s]))}catch(e){}}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function showLevels(card){document.getElementById('levelTitle').textContent=activeName+' Test';const m=document.getElementById('levelModal');if(card&&card.parentNode)card.parentNode.after(m);m.style.display='block';}
+function showLevels(card){document.getElementById('levelTitle').textContent=activeName+' Test';const m=document.getElementById('levelModal');if(card)card.after(m);m.style.display='block';}
 function hideLevels(){document.getElementById('levelModal').style.display='none';}
 async function chooseLevel(l){activeLevel=l;hideLevels();
   document.getElementById('home').style.display='none';
