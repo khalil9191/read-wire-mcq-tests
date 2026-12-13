@@ -104,7 +104,6 @@ button.ghost{background:#e9eff8;color:#16233a;box-shadow:none}
 </div>
 <div id="questions"></div>
 <div style="display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap">
-<button class="ghost" id="prevBtn" onclick="moveQ(-1)">← Previous</button>
 <button id="nextBtn" onclick="moveQ(1)">Next →</button>
 <button id="submitBtn" onclick="submitTest()" style="display:none">Submit Test &amp; See Result</button>
 </div>
@@ -289,7 +288,6 @@ function renderQuestion(){
     d.appendChild(b);
   });
   box.appendChild(d);
-  document.getElementById('prevBtn').style.visibility=currentQ==0?'hidden':'visible';
   document.getElementById('nextBtn').style.display=currentQ==59?'none':'inline-block';
   document.getElementById('submitBtn').style.display=currentQ==59?'inline-block':'none';
   updateProgress();
