@@ -244,7 +244,7 @@ function pickQuestions(){
   return picked.map(i=>activeBank[i]);
 }
 function updateProgress(){
-  const n=Object.keys(answers).length;
+  const n=[...locked].filter(i=>answers[i]!==undefined).length;
   document.getElementById('answered').textContent='Answered '+n+' / '+current.length;
   const prog=document.getElementById('prog');
   prog.style.width=(n/current.length*100)+'%';
