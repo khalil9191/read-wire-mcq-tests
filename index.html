@@ -200,7 +200,7 @@ function seenKey(){return 'rw_seen_'+activeName.replace(/\W+/g,'_')}
 function seenSet(){try{return new Set(JSON.parse(localStorage.getItem(seenKey())||'[]'))}catch(e){return new Set()}}
 function saveSeen(s){try{localStorage.setItem(seenKey(),JSON.stringify([...s]))}catch(e){}}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function showLevels(card){document.getElementById('levelTitle').textContent=activeName+' Test';const m=document.getElementById('levelModal');if(card)card.after(m);m.style.display='block';}
+function showLevels(card){document.getElementById('levelTitle').textContent=activeName+' Test';const m=document.getElementById('levelModal');if(card)card.after(m);m.style.display='block';setTimeout(()=>{try{parent.postMessage({rwScrollTo:m.offsetTop-6},'*');}catch(e){}},60);}
 function hideLevels(){document.getElementById('levelModal').style.display='none';}
 async function chooseLevel(l){activeLevel=l;hideLevels();
   document.getElementById('home').style.display='none';
