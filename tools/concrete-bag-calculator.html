@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Concrete Bag Calculator | The Read Wire</title></head><body style='margin:0;background:#fff'><!-- SEO TITLE: Concrete Bag Calculator — Bags for a Slab | The Read Wire -->
+<!-- META DESCRIPTION: Free concrete bag calculator. Enter slab length, width and thickness in metres or feet to find concrete volume and how many 40, 60 or 80 lb bags you need. -->
+<!-- CANONICAL: https://www.thereadwire.com/p/concrete-bag-calculator.html -->
+<style>
+.rwtool-wrap{font-family:Arial,Helvetica,sans-serif;color:#1f2937;max-width:920px;margin:0 auto;padding:8px;line-height:1.65}
+.rwtool-wrap *{box-sizing:border-box}
+.rwtool-hero{background:linear-gradient(135deg,#fff 0%,#fff1f2 100%);border:1px solid #fecdd3;border-top:5px solid #c8102e;border-radius:16px;padding:26px 22px;margin-bottom:20px}
+.rwtool-hero h1{font-size:32px;line-height:1.2;margin:0 0 10px;color:#111827}
+.rwtool-hero p{margin:0;color:#4b5563}
+.rwtool-card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.rwtool-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rwtool-field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.rwtool-field input,.rwtool-field select{width:100%;padding:12px;border:1.5px solid #d1d5db;border-radius:10px;font-size:16px;background:#fff;color:#111827}
+.rwtool-field input:focus,.rwtool-field select:focus{outline:2px solid #fda4af;border-color:#c8102e}
+.rwtool-result{background:#111827;color:#fff;border-radius:14px;padding:20px;margin-top:18px;white-space:pre-line;font-size:17px;min-height:70px}
+.rwtool-result b{color:#fda4af}
+.rwtool-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.rwtool-btn{background:#c8102e;color:#fff;border:0;border-radius:10px;padding:12px 20px;font-size:15px;font-weight:700;cursor:pointer}
+.rwtool-btn2{background:#fff;color:#c8102e;border:1.5px solid #c8102e;border-radius:10px;padding:12px 20px;font-size:15px;font-weight:700;cursor:pointer}
+.rwtool-wrap h2{font-size:24px;color:#111827;margin:26px 0 10px}
+.rwtool-wrap h3{font-size:18px;margin:18px 0 6px}
+.rwtool-related{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rwtool-related a{display:block;border:1px solid #e5e7eb;border-radius:12px;padding:14px;text-decoration:none;color:#c8102e;font-weight:700;background:#fff}
+.rwtool-related a:hover{border-color:#c8102e;background:#fff1f2}
+.rwtool-note{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:14px 16px}
+.rwtool-search{width:100%;padding:14px;border:1.5px solid #d1d5db;border-radius:12px;font-size:16px;margin-bottom:14px}
+.rwtool-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.rwtool-chip{border:1.5px solid #c8102e;color:#c8102e;background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer}
+.rwtool-chip.rwtool-on{background:#c8102e;color:#fff}
+.rwtool-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rwtool-toolcard{border:1px solid #e5e7eb;border-radius:16px;padding:20px;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.rwtool-toolcard h3{margin:0 0 8px}.rwtool-toolcard a{color:#c8102e;text-decoration:none}
+.rwtool-cat{display:inline-block;background:#fff1f2;color:#c8102e;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+@media(max-width:640px){.rwtool-grid,.rwtool-related,.rwtool-cards{grid-template-columns:1fr}.rwtool-hero h1{font-size:26px}.rwtool-card{padding:16px}}
+</style>
+<div class="rwtool-wrap">
+<div class="rwtool-hero"><h1>Concrete Bag Calculator</h1><p>Pouring a slab, path or footing? Enter the dimensions and bag size to find the concrete volume in cubic metres and cubic feet, and exactly how many bags to buy — including a waste allowance.</p></div>
+<div class="rwtool-card">
+<div class="rwtool-grid">
+<div class="rwtool-field"><label for="rw-len">Slab length</label><input id="rw-len" type="number" step="any" min="0" value="3"></div>
+<div class="rwtool-field"><label for="rw-wid">Slab width</label><input id="rw-wid" type="number" step="any" min="0" value="2"></div>
+<div class="rwtool-field"><label for="rw-thick">Thickness</label><input id="rw-thick" type="number" step="any" min="0" value="10"></div>
+<div class="rwtool-field"><label for="rw-unit">Length/width unit</label><select id="rw-unit"><option value="m" selected>Metres</option><option value="ft">Feet</option></select></div>
+<div class="rwtool-field"><label for="rw-tunit">Thickness unit</label><select id="rw-tunit"><option value="cm" selected>Centimetres</option><option value="in">Inches</option></select></div>
+<div class="rwtool-field"><label for="rw-bag">Bag size</label><select id="rw-bag"><option value="25" selected>25 kg bag (≈0.011 m³)</option><option value="40">40 lb bag (≈0.30 ft³)</option><option value="60">60 lb bag (≈0.45 ft³)</option><option value="80">80 lb bag (≈0.60 ft³)</option></select></div>
+<div class="rwtool-field"><label for="rw-waste">Waste allowance (%)</label><input id="rw-waste" type="number" step="any" min="0" value="10"></div>
+</div>
+<div class="rwtool-result" id="rw-result">Enter your values above — results appear instantly.</div>
+<div class="rwtool-btns"><button class="rwtool-btn" type="button" id="rw-copy">Copy Result</button><button class="rwtool-btn2" type="button" id="rw-reset">Reset</button></div>
+</div>
+<h2>How the calculation works</h2><p>Volume = length × width × thickness. Bag yields (approx.): 25 kg ≈ 0.011 m³, 40 lb ≈ 0.30 ft³, 60 lb ≈ 0.45 ft³, 80 lb ≈ 0.60 ft³. Bags = volume ÷ yield, rounded up, after adding waste.</p>
+<h2>Step-by-step example</h2><p>A 3 × 2 m slab, 10 cm thick: 0.6 m³, plus 10% waste = 0.66 m³. With 25 kg bags (0.011 m³ each) you need 60 bags — at that size, ready-mix delivery is usually cheaper.</p>
+<div class="rwtool-note">This free tool works worldwide with metric and imperial units. No sign-up, no data collection — calculations run entirely in your browser.</div>
+<h2>Frequently Asked Questions</h2><h3>Bagged concrete or ready-mix?</h3><p>For pours above about 1 m³, ready-mix is usually cheaper and far less work than mixing dozens of bags.</p><h3>How thick should a slab be?</h3><p>Garden paths and patios are typically 75–100 mm; driveways need 100–150 mm with reinforcement. Check local guidance.</p><h3>Why add waste?</h3><p>Uneven ground, spillage and formwork movement always use extra. 5–10% is standard.</p>
+<h2>Related Free Tools</h2><div class="rwtool-related"><a href="/p/tile-quantity-calculator.html">Tile Quantity Calculator</a><a href="/p/paint-coverage-calculator.html">Paint Coverage Calculator</a><a href="/p/soil-volume-calculator.html">Soil Volume Calculator</a><a href="/p/aquarium-volume-calculator.html">Aquarium Volume Calculator</a></div>
+<p style="margin-top:16px"><a href="/p/free-online-tools.html">Browse all free online tools on The Read Wire</a></p>
+</div>
+<script>
+
+function rwNum(v,n){v=parseFloat(v);if(!isFinite(v)||v<=0)throw new Error(n+' must be a number greater than 0.');return v;}
+function rwNum0(v,n){v=parseFloat(v);if(!isFinite(v)||v<0)throw new Error(n+' must be 0 or more.');return v;}
+function rwLen(v,u){return u==='in'?v*2.54:u==='ft'?v*30.48:u==='m'?v*100:v;} // to cm
+function rwFmt(v,d){return Number(v.toFixed(d===undefined?2:d)).toLocaleString('en-US',{maximumFractionDigits:d===undefined?2:d});}
+
+
+function rwCore(i){var f=i.unit==='ft'?30.48:100;var L=rwNum(i.len,'Length')*f,W=rwNum(i.wid,'Width')*f;
+var T=rwNum(i.thick,'Thickness')*(i.tunit==='in'?2.54:1);var waste=rwNum0(i.waste,'Waste');
+var m3=L*W*T/1000000*(1+waste/100);var yields={'25':0.011,'40':0.0085,'60':0.0127,'80':0.0170};
+var bags=Math.ceil(m3/yields[i.bag]-1e-9);
+return{m3:m3,ft3:m3*35.3146667,yd3:m3*1.30795062,bags:bags};}
+function rwFormat(r){return 'Concrete volume: '+rwFmt(r.m3,3)+' m³\nCubic feet: '+rwFmt(r.ft3,1)+' ft³  ('+rwFmt(r.yd3,2)+' yd³)\nBags to buy: '+r.bags;}
+
+if(typeof document!=='undefined'){
+var rwDefaults={};
+document.querySelectorAll('.rwtool-wrap input,.rwtool-wrap select').forEach(function(el){rwDefaults[el.id]=el.value;el.addEventListener('input',rwCalc);el.addEventListener('change',rwCalc);});
+function rwCalc(){var box=document.getElementById('rw-result');try{box.textContent=rwFormat(rwCore({len:document.getElementById('rw-len').value,wid:document.getElementById('rw-wid').value,thick:document.getElementById('rw-thick').value,unit:document.getElementById('rw-unit').value,tunit:document.getElementById('rw-tunit').value,bag:document.getElementById('rw-bag').value,waste:document.getElementById('rw-waste').value}));}catch(e){box.textContent=e.message;}}
+document.getElementById('rw-reset').addEventListener('click',function(){Object.keys(rwDefaults).forEach(function(id){document.getElementById(id).value=rwDefaults[id];});rwCalc();});
+document.getElementById('rw-copy').addEventListener('click',function(){var txt=document.getElementById('rw-result').textContent;if(navigator.clipboard){navigator.clipboard.writeText(txt);this.textContent='Copied!';var b=this;setTimeout(function(){b.textContent='Copy Result';},1500);}});
+rwCalc();
+}
+</script>
+<script>function rwH(){parent.postMessage({rwHeight:document.body.scrollHeight},'*');}window.addEventListener('load',rwH);setInterval(rwH,800);</script></body></html>

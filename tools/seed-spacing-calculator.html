@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Seed Spacing Calculator | The Read Wire</title></head><body style='margin:0;background:#fff'><!-- SEO TITLE: Seed Spacing Calculator — Plants per Bed | The Read Wire -->
+<!-- META DESCRIPTION: Free seed spacing calculator. Enter bed size, row spacing and plant spacing in metres or feet to find rows, plants per row and total seeds needed. -->
+<!-- CANONICAL: https://www.thereadwire.com/p/seed-spacing-calculator.html -->
+<style>
+.rwtool-wrap{font-family:Arial,Helvetica,sans-serif;color:#1f2937;max-width:920px;margin:0 auto;padding:8px;line-height:1.65}
+.rwtool-wrap *{box-sizing:border-box}
+.rwtool-hero{background:linear-gradient(135deg,#fff 0%,#fff1f2 100%);border:1px solid #fecdd3;border-top:5px solid #c8102e;border-radius:16px;padding:26px 22px;margin-bottom:20px}
+.rwtool-hero h1{font-size:32px;line-height:1.2;margin:0 0 10px;color:#111827}
+.rwtool-hero p{margin:0;color:#4b5563}
+.rwtool-card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.rwtool-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rwtool-field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.rwtool-field input,.rwtool-field select{width:100%;padding:12px;border:1.5px solid #d1d5db;border-radius:10px;font-size:16px;background:#fff;color:#111827}
+.rwtool-field input:focus,.rwtool-field select:focus{outline:2px solid #fda4af;border-color:#c8102e}
+.rwtool-result{background:#111827;color:#fff;border-radius:14px;padding:20px;margin-top:18px;white-space:pre-line;font-size:17px;min-height:70px}
+.rwtool-result b{color:#fda4af}
+.rwtool-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.rwtool-btn{background:#c8102e;color:#fff;border:0;border-radius:10px;padding:12px 20px;font-size:15px;font-weight:700;cursor:pointer}
+.rwtool-btn2{background:#fff;color:#c8102e;border:1.5px solid #c8102e;border-radius:10px;padding:12px 20px;font-size:15px;font-weight:700;cursor:pointer}
+.rwtool-wrap h2{font-size:24px;color:#111827;margin:26px 0 10px}
+.rwtool-wrap h3{font-size:18px;margin:18px 0 6px}
+.rwtool-related{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rwtool-related a{display:block;border:1px solid #e5e7eb;border-radius:12px;padding:14px;text-decoration:none;color:#c8102e;font-weight:700;background:#fff}
+.rwtool-related a:hover{border-color:#c8102e;background:#fff1f2}
+.rwtool-note{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:14px 16px}
+.rwtool-search{width:100%;padding:14px;border:1.5px solid #d1d5db;border-radius:12px;font-size:16px;margin-bottom:14px}
+.rwtool-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.rwtool-chip{border:1.5px solid #c8102e;color:#c8102e;background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer}
+.rwtool-chip.rwtool-on{background:#c8102e;color:#fff}
+.rwtool-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rwtool-toolcard{border:1px solid #e5e7eb;border-radius:16px;padding:20px;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.rwtool-toolcard h3{margin:0 0 8px}.rwtool-toolcard a{color:#c8102e;text-decoration:none}
+.rwtool-cat{display:inline-block;background:#fff1f2;color:#c8102e;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+@media(max-width:640px){.rwtool-grid,.rwtool-related,.rwtool-cards{grid-template-columns:1fr}.rwtool-hero h1{font-size:26px}.rwtool-card{padding:16px}}
+</style>
+<div class="rwtool-wrap">
+<div class="rwtool-hero"><h1>Seed Spacing Calculator</h1><p>Plan your vegetable bed or flower border properly. Enter the bed size and the recommended spacing for your crop, and instantly see how many rows fit, how many plants per row, and how many seeds to sow.</p></div>
+<div class="rwtool-card">
+<div class="rwtool-grid">
+<div class="rwtool-field"><label for="rw-blen">Bed length</label><input id="rw-blen" type="number" step="any" min="0" value="3"></div>
+<div class="rwtool-field"><label for="rw-bwid">Bed width</label><input id="rw-bwid" type="number" step="any" min="0" value="1.2"></div>
+<div class="rwtool-field"><label for="rw-rowsp">Row spacing</label><input id="rw-rowsp" type="number" step="any" min="0" value="30"></div>
+<div class="rwtool-field"><label for="rw-plantsp">Plant spacing in row</label><input id="rw-plantsp" type="number" step="any" min="0" value="20"></div>
+<div class="rwtool-field"><label for="rw-unit">Bed unit</label><select id="rw-unit"><option value="m" selected>Metres (spacing in cm)</option><option value="ft">Feet (spacing in inches)</option></select></div>
+<div class="rwtool-field"><label for="rw-perhole">Seeds per hole</label><input id="rw-perhole" type="number" step="any" min="0" value="2"></div>
+<div class="rwtool-field"><label for="rw-germ">Germination rate (%)</label><input id="rw-germ" type="number" step="any" min="0" value="85"></div>
+</div>
+<div class="rwtool-result" id="rw-result">Enter your values above — results appear instantly.</div>
+<div class="rwtool-btns"><button class="rwtool-btn" type="button" id="rw-copy">Copy Result</button><button class="rwtool-btn2" type="button" id="rw-reset">Reset</button></div>
+</div>
+<h2>How the calculation works</h2><p>Rows = (bed width ÷ row spacing) + 1, rounded down. Plants per row = (bed length ÷ plant spacing) + 1, rounded down. Seeds = plants × seeds per hole ÷ germination rate.</p>
+<h2>Step-by-step example</h2><p>A 3 m × 1.2 m bed, 30 cm rows, 20 cm plant spacing: rows = 5, plants per row = 16, total 80 plants. At 2 seeds per hole and 85% germination, sow about 189 seeds.</p>
+<div class="rwtool-note">This free tool works worldwide with metric and imperial units. No sign-up, no data collection — calculations run entirely in your browser.</div>
+<h2>Frequently Asked Questions</h2><h3>Why the +1 in the formula?</h3><p>Plants sit at both ends of the bed, so a 300 cm bed at 20 cm spacing holds 16 plants, not 15.</p><h3>What if spacing is given as a range?</h3><p>Use the wider spacing for bigger, healthier plants and better airflow, which reduces disease.</p><h3>Should I leave edge margins?</h3><p>Yes, keep plants half a spacing from bed edges. Reduce bed dimensions slightly if you want a margin.</p>
+<h2>Related Free Tools</h2><div class="rwtool-related"><a href="/p/soil-volume-calculator.html">Soil Volume Calculator</a><a href="/p/aquarium-volume-calculator.html">Aquarium Volume Calculator</a><a href="/p/paint-coverage-calculator.html">Paint Coverage Calculator</a><a href="/p/concrete-bag-calculator.html">Concrete Bag Calculator</a></div>
+<p style="margin-top:16px"><a href="/p/free-online-tools.html">Browse all free online tools on The Read Wire</a></p>
+</div>
+<script>
+
+function rwNum(v,n){v=parseFloat(v);if(!isFinite(v)||v<=0)throw new Error(n+' must be a number greater than 0.');return v;}
+function rwNum0(v,n){v=parseFloat(v);if(!isFinite(v)||v<0)throw new Error(n+' must be 0 or more.');return v;}
+function rwLen(v,u){return u==='in'?v*2.54:u==='ft'?v*30.48:u==='m'?v*100:v;} // to cm
+function rwFmt(v,d){return Number(v.toFixed(d===undefined?2:d)).toLocaleString('en-US',{maximumFractionDigits:d===undefined?2:d});}
+
+
+function rwCore(i){var bl=rwNum(i.blen,'Bed length'),bw=rwNum(i.bwid,'Bed width');
+var rs=rwNum(i.rowsp,'Row spacing'),ps=rwNum(i.plantsp,'Plant spacing');
+var blS=i.unit==='m'?bl*100:bl*12,bwS=i.unit==='m'?bw*100:bw*12;
+var rows=Math.floor(bwS/rs)+1;var perRow=Math.floor(blS/ps)+1;var plants=rows*perRow;
+var per=Math.ceil(rwNum(i.perhole,'Seeds per hole'));var germ=rwNum(i.germ,'Germination rate');
+if(germ>100)throw new Error('Germination rate cannot be more than 100%.');
+var seeds=Math.ceil(plants*per/(germ/100));
+return{rows:rows,perRow:perRow,plants:plants,seeds:seeds};}
+function rwFormat(r){return 'Rows: '+r.rows+'\nPlants per row: '+r.perRow+'\nTotal plants: '+r.plants+'\nSeeds to sow (allowing for germination): '+r.seeds;}
+
+if(typeof document!=='undefined'){
+var rwDefaults={};
+document.querySelectorAll('.rwtool-wrap input,.rwtool-wrap select').forEach(function(el){rwDefaults[el.id]=el.value;el.addEventListener('input',rwCalc);el.addEventListener('change',rwCalc);});
+function rwCalc(){var box=document.getElementById('rw-result');try{box.textContent=rwFormat(rwCore({blen:document.getElementById('rw-blen').value,bwid:document.getElementById('rw-bwid').value,rowsp:document.getElementById('rw-rowsp').value,plantsp:document.getElementById('rw-plantsp').value,unit:document.getElementById('rw-unit').value,perhole:document.getElementById('rw-perhole').value,germ:document.getElementById('rw-germ').value}));}catch(e){box.textContent=e.message;}}
+document.getElementById('rw-reset').addEventListener('click',function(){Object.keys(rwDefaults).forEach(function(id){document.getElementById(id).value=rwDefaults[id];});rwCalc();});
+document.getElementById('rw-copy').addEventListener('click',function(){var txt=document.getElementById('rw-result').textContent;if(navigator.clipboard){navigator.clipboard.writeText(txt);this.textContent='Copied!';var b=this;setTimeout(function(){b.textContent='Copy Result';},1500);}});
+rwCalc();
+}
+</script>
+<script>function rwH(){parent.postMessage({rwHeight:document.body.scrollHeight},'*');}window.addEventListener('load',rwH);setInterval(rwH,800);</script></body></html>

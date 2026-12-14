@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Knitting Gauge Calculator | The Read Wire</title></head><body style='margin:0;background:#fff'><!-- SEO TITLE: Knitting Gauge Calculator — Cast On & Rows | The Read Wire -->
+<!-- META DESCRIPTION: Free knitting gauge calculator. Enter your swatch stitches and rows and finished size in cm or inches to calculate cast-on stitches and total rows. -->
+<!-- CANONICAL: https://www.thereadwire.com/p/knitting-gauge-calculator.html -->
+<style>
+.rwtool-wrap{font-family:Arial,Helvetica,sans-serif;color:#1f2937;max-width:920px;margin:0 auto;padding:8px;line-height:1.65}
+.rwtool-wrap *{box-sizing:border-box}
+.rwtool-hero{background:linear-gradient(135deg,#fff 0%,#fff1f2 100%);border:1px solid #fecdd3;border-top:5px solid #c8102e;border-radius:16px;padding:26px 22px;margin-bottom:20px}
+.rwtool-hero h1{font-size:32px;line-height:1.2;margin:0 0 10px;color:#111827}
+.rwtool-hero p{margin:0;color:#4b5563}
+.rwtool-card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.rwtool-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rwtool-field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.rwtool-field input,.rwtool-field select{width:100%;padding:12px;border:1.5px solid #d1d5db;border-radius:10px;font-size:16px;background:#fff;color:#111827}
+.rwtool-field input:focus,.rwtool-field select:focus{outline:2px solid #fda4af;border-color:#c8102e}
+.rwtool-result{background:#111827;color:#fff;border-radius:14px;padding:20px;margin-top:18px;white-space:pre-line;font-size:17px;min-height:70px}
+.rwtool-result b{color:#fda4af}
+.rwtool-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.rwtool-btn{background:#c8102e;color:#fff;border:0;border-radius:10px;padding:12px 20px;font-size:15px;font-weight:700;cursor:pointer}
+.rwtool-btn2{background:#fff;color:#c8102e;border:1.5px solid #c8102e;border-radius:10px;padding:12px 20px;font-size:15px;font-weight:700;cursor:pointer}
+.rwtool-wrap h2{font-size:24px;color:#111827;margin:26px 0 10px}
+.rwtool-wrap h3{font-size:18px;margin:18px 0 6px}
+.rwtool-related{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rwtool-related a{display:block;border:1px solid #e5e7eb;border-radius:12px;padding:14px;text-decoration:none;color:#c8102e;font-weight:700;background:#fff}
+.rwtool-related a:hover{border-color:#c8102e;background:#fff1f2}
+.rwtool-note{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:14px 16px}
+.rwtool-search{width:100%;padding:14px;border:1.5px solid #d1d5db;border-radius:12px;font-size:16px;margin-bottom:14px}
+.rwtool-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.rwtool-chip{border:1.5px solid #c8102e;color:#c8102e;background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer}
+.rwtool-chip.rwtool-on{background:#c8102e;color:#fff}
+.rwtool-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rwtool-toolcard{border:1px solid #e5e7eb;border-radius:16px;padding:20px;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.rwtool-toolcard h3{margin:0 0 8px}.rwtool-toolcard a{color:#c8102e;text-decoration:none}
+.rwtool-cat{display:inline-block;background:#fff1f2;color:#c8102e;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+@media(max-width:640px){.rwtool-grid,.rwtool-related,.rwtool-cards{grid-template-columns:1fr}.rwtool-hero h1{font-size:26px}.rwtool-card{padding:16px}}
+</style>
+<div class="rwtool-wrap">
+<div class="rwtool-hero"><h1>Knitting Gauge Calculator</h1><p>Turn your gauge swatch into exact stitch counts. Enter how many stitches and rows your swatch has, its size, and your desired finished width and length — get cast-on stitches and total rows instantly.</p></div>
+<div class="rwtool-card">
+<div class="rwtool-grid">
+<div class="rwtool-field"><label for="rw-sts">Stitches in swatch</label><input id="rw-sts" type="number" step="any" min="0" value="20"></div>
+<div class="rwtool-field"><label for="rw-rows">Rows in swatch</label><input id="rw-rows" type="number" step="any" min="0" value="28"></div>
+<div class="rwtool-field"><label for="rw-sw">Swatch width</label><input id="rw-sw" type="number" step="any" min="0" value="10"></div>
+<div class="rwtool-field"><label for="rw-sl">Swatch length</label><input id="rw-sl" type="number" step="any" min="0" value="10"></div>
+<div class="rwtool-field"><label for="rw-fw">Finished width</label><input id="rw-fw" type="number" step="any" min="0" value="50"></div>
+<div class="rwtool-field"><label for="rw-fl">Finished length</label><input id="rw-fl" type="number" step="any" min="0" value="60"></div>
+<div class="rwtool-field"><label for="rw-unit">Measurement unit</label><select id="rw-unit"><option value="cm" selected>Centimetres</option><option value="in">Inches</option></select></div>
+</div>
+<div class="rwtool-result" id="rw-result">Enter your values above — results appear instantly.</div>
+<div class="rwtool-btns"><button class="rwtool-btn" type="button" id="rw-copy">Copy Result</button><button class="rwtool-btn2" type="button" id="rw-reset">Reset</button></div>
+</div>
+<h2>How the calculation works</h2><p>Stitches per cm = swatch stitches ÷ swatch width. Cast on = stitches per cm × finished width, rounded. Rows work the same way with swatch rows and length.</p>
+<h2>Step-by-step example</h2><p>A swatch of 20 stitches × 28 rows measures 10 × 10 cm. For a 50 cm wide, 60 cm long piece: cast on 100 stitches and knit 168 rows.</p>
+<div class="rwtool-note">This free tool works worldwide with metric and imperial units. No sign-up, no data collection — calculations run entirely in your browser.</div>
+<h2>Frequently Asked Questions</h2><h3>How big should my swatch be?</h3><p>At least 12 × 12 cm (5 × 5 in), measured in the middle away from edges, after washing and blocking.</p><h3>My stitch count is not a whole pattern repeat?</h3><p>Round to the nearest full pattern repeat, then add edge/border stitches as your pattern requires.</p><h3>Gauge differs from the pattern — what now?</h3><p>Change needle size: bigger needles give fewer stitches per cm, smaller needles give more.</p>
+<h2>Related Free Tools</h2><div class="rwtool-related"><a href="/p/crochet-yarn-calculator.html">Crochet Yarn Calculator</a><a href="/p/fabric-yardage-calculator.html">Fabric Yardage Calculator</a><a href="/p/recipe-scaling-calculator.html">Recipe Scaling Calculator</a><a href="/p/tile-quantity-calculator.html">Tile Quantity Calculator</a></div>
+<p style="margin-top:16px"><a href="/p/free-online-tools.html">Browse all free online tools on The Read Wire</a></p>
+</div>
+<script>
+
+function rwNum(v,n){v=parseFloat(v);if(!isFinite(v)||v<=0)throw new Error(n+' must be a number greater than 0.');return v;}
+function rwNum0(v,n){v=parseFloat(v);if(!isFinite(v)||v<0)throw new Error(n+' must be 0 or more.');return v;}
+function rwLen(v,u){return u==='in'?v*2.54:u==='ft'?v*30.48:u==='m'?v*100:v;} // to cm
+function rwFmt(v,d){return Number(v.toFixed(d===undefined?2:d)).toLocaleString('en-US',{maximumFractionDigits:d===undefined?2:d});}
+
+
+function rwCore(i){var sts=rwNum(i.sts,'Stitches'),rows=rwNum(i.rows,'Rows'),sw=rwNum(i.sw,'Swatch width'),sl=rwNum(i.sl,'Swatch length');
+var fw=rwNum(i.fw,'Finished width'),fl=rwNum(i.fl,'Finished length');
+var perUnit=sts/sw,rowsPerUnit=rows/sl;
+return{castOn:Math.round(perUnit*fw),totalRows:Math.round(rowsPerUnit*fl),stsPer10:perUnit*(i.unit==='cm'?10:4),rowsPer10:rowsPerUnit*(i.unit==='cm'?10:4)};}
+function rwFormat(r){return 'Cast on: '+r.castOn+' stitches\nTotal rows: '+r.totalRows+'\nYour gauge: '+rwFmt(r.stsPer10,1)+' sts × '+rwFmt(r.rowsPer10,1)+' rows per '+(r.stsPer10?'10 cm / 4 in':'');}
+
+if(typeof document!=='undefined'){
+var rwDefaults={};
+document.querySelectorAll('.rwtool-wrap input,.rwtool-wrap select').forEach(function(el){rwDefaults[el.id]=el.value;el.addEventListener('input',rwCalc);el.addEventListener('change',rwCalc);});
+function rwCalc(){var box=document.getElementById('rw-result');try{box.textContent=rwFormat(rwCore({sts:document.getElementById('rw-sts').value,rows:document.getElementById('rw-rows').value,sw:document.getElementById('rw-sw').value,sl:document.getElementById('rw-sl').value,fw:document.getElementById('rw-fw').value,fl:document.getElementById('rw-fl').value,unit:document.getElementById('rw-unit').value}));}catch(e){box.textContent=e.message;}}
+document.getElementById('rw-reset').addEventListener('click',function(){Object.keys(rwDefaults).forEach(function(id){document.getElementById(id).value=rwDefaults[id];});rwCalc();});
+document.getElementById('rw-copy').addEventListener('click',function(){var txt=document.getElementById('rw-result').textContent;if(navigator.clipboard){navigator.clipboard.writeText(txt);this.textContent='Copied!';var b=this;setTimeout(function(){b.textContent='Copy Result';},1500);}});
+rwCalc();
+}
+</script>
+<script>function rwH(){parent.postMessage({rwHeight:document.body.scrollHeight},'*');}window.addEventListener('load',rwH);setInterval(rwH,800);</script></body></html>

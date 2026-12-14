@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Fabric Yardage Calculator | The Read Wire</title></head><body style='margin:0;background:#fff'><!-- SEO TITLE: Fabric Yardage Calculator — Yards & Metres | The Read Wire -->
+<!-- META DESCRIPTION: Free fabric yardage calculator. Enter piece size, number of pieces and fabric width in inches or centimetres to find how many yards or metres of fabric to buy. -->
+<!-- CANONICAL: https://www.thereadwire.com/p/fabric-yardage-calculator.html -->
+<style>
+.rwtool-wrap{font-family:Arial,Helvetica,sans-serif;color:#1f2937;max-width:920px;margin:0 auto;padding:8px;line-height:1.65}
+.rwtool-wrap *{box-sizing:border-box}
+.rwtool-hero{background:linear-gradient(135deg,#fff 0%,#fff1f2 100%);border:1px solid #fecdd3;border-top:5px solid #c8102e;border-radius:16px;padding:26px 22px;margin-bottom:20px}
+.rwtool-hero h1{font-size:32px;line-height:1.2;margin:0 0 10px;color:#111827}
+.rwtool-hero p{margin:0;color:#4b5563}
+.rwtool-card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.rwtool-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rwtool-field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.rwtool-field input,.rwtool-field select{width:100%;padding:12px;border:1.5px solid #d1d5db;border-radius:10px;font-size:16px;background:#fff;color:#111827}
+.rwtool-field input:focus,.rwtool-field select:focus{outline:2px solid #fda4af;border-color:#c8102e}
+.rwtool-result{background:#111827;color:#fff;border-radius:14px;padding:20px;margin-top:18px;white-space:pre-line;font-size:17px;min-height:70px}
+.rwtool-result b{color:#fda4af}
+.rwtool-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.rwtool-btn{background:#c8102e;color:#fff;border:0;border-radius:10px;padding:12px 20px;font-size:15px;font-weight:700;cursor:pointer}
+.rwtool-btn2{background:#fff;color:#c8102e;border:1.5px solid #c8102e;border-radius:10px;padding:12px 20px;font-size:15px;font-weight:700;cursor:pointer}
+.rwtool-wrap h2{font-size:24px;color:#111827;margin:26px 0 10px}
+.rwtool-wrap h3{font-size:18px;margin:18px 0 6px}
+.rwtool-related{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rwtool-related a{display:block;border:1px solid #e5e7eb;border-radius:12px;padding:14px;text-decoration:none;color:#c8102e;font-weight:700;background:#fff}
+.rwtool-related a:hover{border-color:#c8102e;background:#fff1f2}
+.rwtool-note{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:14px 16px}
+.rwtool-search{width:100%;padding:14px;border:1.5px solid #d1d5db;border-radius:12px;font-size:16px;margin-bottom:14px}
+.rwtool-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.rwtool-chip{border:1.5px solid #c8102e;color:#c8102e;background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer}
+.rwtool-chip.rwtool-on{background:#c8102e;color:#fff}
+.rwtool-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rwtool-toolcard{border:1px solid #e5e7eb;border-radius:16px;padding:20px;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.rwtool-toolcard h3{margin:0 0 8px}.rwtool-toolcard a{color:#c8102e;text-decoration:none}
+.rwtool-cat{display:inline-block;background:#fff1f2;color:#c8102e;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+@media(max-width:640px){.rwtool-grid,.rwtool-related,.rwtool-cards{grid-template-columns:1fr}.rwtool-hero h1{font-size:26px}.rwtool-card{padding:16px}}
+</style>
+<div class="rwtool-wrap">
+<div class="rwtool-hero"><h1>Fabric Yardage Calculator</h1><p>Never buy too little (or far too much) fabric again. Tell the calculator the size of each piece, how many pieces you need and the width of your fabric bolt, and it works out the length to buy in yards and metres, including seam allowance.</p></div>
+<div class="rwtool-card">
+<div class="rwtool-grid">
+<div class="rwtool-field"><label for="rw-plen">Piece length</label><input id="rw-plen" type="number" step="any" min="0" value="50"></div>
+<div class="rwtool-field"><label for="rw-pwid">Piece width</label><input id="rw-pwid" type="number" step="any" min="0" value="40"></div>
+<div class="rwtool-field"><label for="rw-pieces">Number of pieces</label><input id="rw-pieces" type="number" step="any" min="0" value="4"></div>
+<div class="rwtool-field"><label for="rw-fwidth">Fabric bolt width</label><input id="rw-fwidth" type="number" step="any" min="0" value="112"></div>
+<div class="rwtool-field"><label for="rw-unit">Measurement unit</label><select id="rw-unit"><option value="cm" selected>Centimetres (cm)</option><option value="in">Inches (in)</option></select></div>
+<div class="rwtool-field"><label for="rw-seam">Seam allowance (each side)</label><input id="rw-seam" type="number" step="any" min="0" value="1.5"></div>
+<div class="rwtool-field"><label for="rw-extra">Extra for shrinkage / mistakes (%)</label><input id="rw-extra" type="number" step="any" min="0" value="10"></div>
+</div>
+<div class="rwtool-result" id="rw-result">Enter your values above — results appear instantly.</div>
+<div class="rwtool-btns"><button class="rwtool-btn" type="button" id="rw-copy">Copy Result</button><button class="rwtool-btn2" type="button" id="rw-reset">Reset</button></div>
+</div>
+<h2>How the calculation works</h2><p>Cut width = piece width + 2 × seam allowance. Pieces across = fabric width ÷ cut width (rounded down). Rows = pieces ÷ pieces across (rounded up). Length = rows × (piece length + 2 × seam allowance), plus your extra percentage. 1 yard = 91.44 cm.</p>
+<h2>Step-by-step example</h2><p>Four pieces of 50 × 40 cm, 1.5 cm seam allowance, 112 cm fabric: cut size 53 × 43 cm, so 2 fit across, 2 rows are needed, length = 106 cm, plus 10% = 116.6 cm ≈ 1.28 yards.</p>
+<div class="rwtool-note">This free tool works worldwide with metric and imperial units. No sign-up, no data collection — calculations run entirely in your browser.</div>
+<h2>Frequently Asked Questions</h2><h3>What fabric widths are standard?</h3><p>Common bolt widths are 44–45 inches (112 cm) for quilting cotton and 58–60 inches (150 cm) for dress fabrics.</p><h3>Does this allow for pattern matching?</h3><p>No. For stripes, checks or one-way prints, add extra length — 15–25% is a sensible allowance.</p><h3>Why add shrinkage extra?</h3><p>Natural fabrics can shrink 3–10% on first wash. Pre-washing or buying a little extra protects your project.</p>
+<h2>Related Free Tools</h2><div class="rwtool-related"><a href="/p/crochet-yarn-calculator.html">Crochet Yarn Calculator</a><a href="/p/knitting-gauge-calculator.html">Knitting Gauge Calculator</a><a href="/p/recipe-scaling-calculator.html">Recipe Scaling Calculator</a><a href="/p/tile-quantity-calculator.html">Tile Quantity Calculator</a></div>
+<p style="margin-top:16px"><a href="/p/free-online-tools.html">Browse all free online tools on The Read Wire</a></p>
+</div>
+<script>
+
+function rwNum(v,n){v=parseFloat(v);if(!isFinite(v)||v<=0)throw new Error(n+' must be a number greater than 0.');return v;}
+function rwNum0(v,n){v=parseFloat(v);if(!isFinite(v)||v<0)throw new Error(n+' must be 0 or more.');return v;}
+function rwLen(v,u){return u==='in'?v*2.54:u==='ft'?v*30.48:u==='m'?v*100:v;} // to cm
+function rwFmt(v,d){return Number(v.toFixed(d===undefined?2:d)).toLocaleString('en-US',{maximumFractionDigits:d===undefined?2:d});}
+
+
+function rwCore(i){var f=i.unit==='in'?2.54:1;var pl=rwNum(i.plen,'Piece length')*f,pw=rwNum(i.pwid,'Piece width')*f;
+var pieces=Math.ceil(rwNum(i.pieces,'Number of pieces'));var fw=rwNum(i.fwidth,'Fabric width')*f;
+var seam=rwNum0(i.seam,'Seam allowance')*f;var extra=rwNum0(i.extra,'Extra');
+var cutW=pw+2*seam,cutL=pl+2*seam;if(cutW>fw)throw new Error('One piece (with seam allowance) is wider than the fabric bolt. Use wider fabric or join pieces.');
+var across=Math.floor(fw/cutW);var rows=Math.ceil(pieces/across);var cm=rows*cutL*(1+extra/100);
+return{across:across,rows:rows,metres:cm/100,yards:cm/91.44};}
+function rwFormat(r){return 'Fabric to buy: '+rwFmt(r.yards)+' yards  ('+rwFmt(r.metres)+' metres)\nPieces across the bolt: '+r.across+'\nRows needed: '+r.rows;}
+
+if(typeof document!=='undefined'){
+var rwDefaults={};
+document.querySelectorAll('.rwtool-wrap input,.rwtool-wrap select').forEach(function(el){rwDefaults[el.id]=el.value;el.addEventListener('input',rwCalc);el.addEventListener('change',rwCalc);});
+function rwCalc(){var box=document.getElementById('rw-result');try{box.textContent=rwFormat(rwCore({plen:document.getElementById('rw-plen').value,pwid:document.getElementById('rw-pwid').value,pieces:document.getElementById('rw-pieces').value,fwidth:document.getElementById('rw-fwidth').value,unit:document.getElementById('rw-unit').value,seam:document.getElementById('rw-seam').value,extra:document.getElementById('rw-extra').value}));}catch(e){box.textContent=e.message;}}
+document.getElementById('rw-reset').addEventListener('click',function(){Object.keys(rwDefaults).forEach(function(id){document.getElementById(id).value=rwDefaults[id];});rwCalc();});
+document.getElementById('rw-copy').addEventListener('click',function(){var txt=document.getElementById('rw-result').textContent;if(navigator.clipboard){navigator.clipboard.writeText(txt);this.textContent='Copied!';var b=this;setTimeout(function(){b.textContent='Copy Result';},1500);}});
+rwCalc();
+}
+</script>
+<script>function rwH(){parent.postMessage({rwHeight:document.body.scrollHeight},'*');}window.addEventListener('load',rwH);setInterval(rwH,800);</script></body></html>
